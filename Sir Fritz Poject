@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare Clinic System</title>
+
+<style>
+/* =====================================================
+   MEDICARE CLINIC: STYLES
+   Sections: Base, Header, Buttons, Layout, Sections (Show / Hide Pages), Cards, Dashboard Stats, Forms, Tables, Patient Photo, Login Page, Animations, Responsive (Tablet And Mobile), Accessibility, Print
+   ===================================================== */
+
+/* ---------- BASE: variables, reset, page background, scrollbars ---------- */
+
+:root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --primary-deep: #134e4a;
+    --primary-light: #ccfbf1;
+    --primary-soft: #f0fdfa;
+    --accent: #0ea5e9;
+    --danger: #ef4444;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #d5ece8;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 10% 0%, #ccfbf1 0%, transparent 45%),
+        radial-gradient(circle at 100% 100%, #e0f2fe 0%, transparent 45%),
+        #f6fffd;
+    background-attachment: fixed;
+    color: var(--text);
+}
+
+::selection { background: var(--primary-light); color: var(--primary-deep); }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+* { font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+
+* { scrollbar-width: thin; scrollbar-color: #99e0d6 transparent; }
+
+:root {
+    --shadow-sm: 0 2px 8px #0f766e14;
+    --shadow-md: 0 8px 24px #0f766e1f;
+    --shadow-lg: 0 18px 44px #0f766e33;
+    --ring: 0 0 0 4px #0d948826;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+}
+
+body::before {
+    width: 340px; height: 340px;
+    top: 8%; left: -90px;
+    background: #5eead440;
+    animation: floatBlob 14s ease-in-out infinite alternate;
+}
+
+body::after {
+    width: 400px; height: 400px;
+    bottom: 4%; right: -120px;
+    background: #38bdf833;
+    animation: floatBlob 18s ease-in-out infinite alternate-reverse;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+
+::-webkit-scrollbar-track { background: transparent; }
+
+::-webkit-scrollbar-thumb {
+    background: #99e0d6;
+    border-radius: 10px;
+    border: 2px solid #f6fffd;
+}
+
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ---------- HEADER ---------- */
+
+header {
+    background: linear-gradient(100deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
+    color: white;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 14px #0f766e40;
+    animation: slideDown 0.5s ease both;
+}
+
+header h2 {
+    margin: 0;
+    letter-spacing: 0.4px;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 14px 28px;
+    border-bottom: 1px solid #ffffff30;
+}
+
+header h2 { font-size: 20px; font-weight: 700; }
+
+header {
+    background:
+        linear-gradient(120deg, #ffffff18 0%, transparent 40%),
+        linear-gradient(100deg, #115e59 0%, #0d9488 55%, #2dd4bf 100%);
+    box-shadow: 0 6px 22px #0f766e55;
+}
+
+header h2 { text-shadow: 0 1px 2px #00000030; }
+
+/* ---------- BUTTONS ---------- */
+
+button {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 3px;
+    font-weight: 600;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px #0d948850;
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: none;
+}
+
+.logout {
+    background: linear-gradient(135deg, #f87171, #dc2626);
+}
+
+.logout:hover {
+    box-shadow: 0 6px 14px #ef444455;
+}
+
+button {
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.2px;
+    box-shadow: 0 2px 6px #0f766e30;
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -80%;
+    width: 50%; height: 100%;
+    background: linear-gradient(100deg, transparent, #ffffff45, transparent);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+    pointer-events: none;
+}
+
+button:hover::after { left: 130%; }
+
+/* ---------- LAYOUT: container, sidebar navigation, main area ---------- */
+
+.container {
+    display: flex;
+    min-height: calc(100vh - 65px);
+}
+
+nav {
+    width: 220px;
+    background: white;
+    padding: 20px;
+    border-right: 1px solid var(--border);
+    box-shadow: 2px 0 12px #0f766e0d;
+    animation: slideRight 0.5s ease both;
+}
+
+nav button {
+    width: 100%;
+    margin: 6px 0;
+    text-align: left;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    border-left: 4px solid transparent;
+    box-shadow: none;
+}
+
+nav button:hover {
+    background: var(--primary-light);
+    border-left-color: var(--primary);
+    transform: translateX(5px);
+    box-shadow: none;
+    filter: none;
+}
+
+main {
+    flex: 1;
+    padding: 25px;
+    min-width: 0;
+}
+
+main h2 {
+    color: var(--primary-deep);
+}
+
+nav {
+    position: sticky;
+    top: 65px;
+    align-self: flex-start;
+    height: calc(100vh - 65px);
+    padding: 18px 14px;
+}
+
+nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border-left-width: 0;
+    background: transparent;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+nav button::before {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 15px;
+    flex: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+nav button:nth-child(1)::before { content: "\25A6"; }
+
+nav button:nth-child(2)::before { content: "\263A"; }
+
+nav button:nth-child(3)::before { content: "\25F7"; }
+
+nav button:nth-child(4)::before { content: "\271A"; }
+
+nav button:nth-child(5)::before { content: "\2630"; }
+
+nav button:hover { background: var(--primary-soft); transform: translateX(3px); }
+
+nav button:hover::before,
+nav button:focus-visible::before {
+    background: var(--primary);
+    color: white;
+}
+
+main h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+nav {
+    background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+    box-shadow: 4px 0 24px #0f766e12;
+}
+
+nav button {
+    position: relative;
+    overflow: hidden;
+    color: var(--primary-deep);
+}
+
+nav button::after {
+    content: "";
+    position: absolute;
+    left: 0; top: 20%;
+    width: 4px; height: 60%;
+    border-radius: 0 4px 4px 0;
+    background: var(--primary);
+    transform: scaleY(0);
+    transition: transform 0.2s ease;
+}
+
+nav button:hover::after,
+nav button:focus-visible::after { transform: scaleY(1); }
+
+main h2 {
+    position: relative;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+main h2::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 72px; height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 2px;
+}
+
+main { max-width: 1180px; width: 100%; margin: 0 auto; }
+
+.container { gap: 0; }
+
+main > section > h2 { margin-bottom: 24px; }
+
+/* ---------- SECTIONS (show / hide pages) ---------- */
+
+.section { display: none; }
+
+.section.active {
+    display: block;
+    animation: fadeUp 0.45s ease both;
+}
+
+/* ---------- CARDS ---------- */
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    box-shadow: 0 4px 14px #0f766e0f;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px #0f766e1f;
+}
+
+.card h3 {
+    color: var(--primary-dark);
+    margin-top: 0;
+}
+
+.card {
+    border-top-width: 1px;
+    border-left: 5px solid var(--primary);
+    border-radius: 14px;
+}
+
+.card:hover { transform: none; box-shadow: 0 8px 22px #0f766e1a; }
+
+.card h3 { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+
+.card {
+    position: relative;
+    border-left: 0;
+    background: linear-gradient(180deg, #ffffff 0%, #fcfffe 100%);
+    box-shadow: var(--shadow-sm);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    border-radius: 14px 0 0 14px;
+    background: linear-gradient(180deg, var(--primary), var(--accent));
+}
+
+.card:hover { box-shadow: var(--shadow-md); }
+
+.card h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card h3::before {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.card:has(> input, > select, > textarea) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    column-gap: 18px;
+    row-gap: 14px;
+    align-items: start;
+}
+
+.card:has(> input, > select, > textarea) > input,
+.card:has(> input, > select, > textarea) > select,
+.card:has(> input, > select, > textarea) > textarea { margin: 0; }
+
+.card > h3,
+.card > label,
+.card > textarea,
+.card > button,
+.card > div,
+#appointmentReason,
+#patientPhoto,
+#patientSearch { grid-column: 1 / -1; }
+
+.card > h3 { margin-bottom: 0; }
+
+.card > label { margin-bottom: -8px; }
+
+.card > button { justify-self: start; margin: 4px 0 0; min-width: 160px; }
+
+/* ---------- DASHBOARD STATS ---------- */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.stat {
+    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 4px 12px #0f766e12;
+    animation: fadeUp 0.6s ease both;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 24px #0f766e25;
+}
+
+.stat p {
+    margin-top: 0;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.stat h2 {
+    color: var(--primary-dark);
+    margin-bottom: 0;
+    font-size: 34px;
+}
+
+.stat:nth-child(1) { animation-delay: 0.05s; }
+
+.stat:nth-child(2) { animation-delay: 0.15s; background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border-left-color: #0ea5e9; }
+
+.stat:nth-child(3) { animation-delay: 0.25s; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-left-color: #22c55e; }
+
+.stat:nth-child(4) { animation-delay: 0.35s; background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left-color: #f59e0b; }
+
+.stat:nth-child(2) h2 { color: #0369a1; }
+
+.stat:nth-child(3) h2 { color: #15803d; }
+
+.stat:nth-child(4) h2 { color: #b45309; }
+
+.stat { position: relative; overflow: hidden; border-radius: 14px; }
+
+.stat::after {
+    position: absolute;
+    right: 14px;
+    top: 12px;
+    font-size: 38px;
+    opacity: 0.16;
+    line-height: 1;
+}
+
+.stat:nth-child(1)::after { content: "\263A"; }
+
+.stat:nth-child(2)::after { content: "\25F7"; }
+
+.stat:nth-child(3)::after { content: "\271A"; }
+
+.stat:nth-child(4)::after { content: "\2630"; }
+
+.stat p { font-size: 14px; }
+
+.stat h2 { border: 0; padding: 0; margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+.stat {
+    padding: 24px 22px;
+    box-shadow: var(--shadow-sm);
+}
+
+.stat::before {
+    content: "";
+    position: absolute;
+    right: -30px; bottom: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.06;
+}
+
+.stat:nth-child(1) { color: #0d9488; }
+
+.stat:nth-child(2) { color: #0ea5e9; }
+
+.stat:nth-child(3) { color: #22c55e; }
+
+.stat:nth-child(4) { color: #f59e0b; }
+
+.stat p, .stat h2 { position: relative; }
+
+.stat p { color: var(--muted); }
+
+.stat h2 { font-size: 40px; }
+
+.stat:hover { box-shadow: var(--shadow-lg); }
+
+.stats { gap: 20px; }
+
+/* ---------- FORMS ---------- */
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0 12px;
+    border: 1px solid #b6ddd7;
+    border-radius: 8px;
+    background: #fbfffe;
+    color: var(--text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+input:hover, select:hover, textarea:hover {
+    border-color: var(--primary);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px #0d948826;
+}
+
+label {
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+input, select, textarea { border-radius: 10px; font-size: 14.5px; }
+
+input::placeholder, textarea::placeholder { color: #94a3b8; }
+
+textarea { min-height: 84px; resize: vertical; }
+
+input[type="file"] { padding: 8px; background: var(--primary-soft); border-style: dashed; }
+
+input[type="file"]::file-selector-button {
+    background: var(--primary);
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 7px 12px;
+    margin-right: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+input, select, textarea {
+    box-shadow: inset 0 1px 2px #0f766e0d;
+}
+
+input:focus, select:focus, textarea:focus {
+    box-shadow: var(--ring);
+    transform: translateY(-1px);
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    padding-right: 38px;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--primary-dark) 50%),
+        linear-gradient(135deg, var(--primary-dark) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+}
+
+#patientSearch { max-width: 360px; margin-bottom: 4px; }
+
+/* ---------- TABLES ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e3f3f0;
+    text-align: left;
+}
+
+th {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: white;
+    font-weight: 600;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #f0fdfa;
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th { font-size: 13px; letter-spacing: 0.3px; white-space: nowrap; }
+
+tbody tr:nth-child(even) { background: #f8fdfc; }
+
+tbody tr:hover { background: var(--primary-soft); }
+
+tbody tr:last-child td { border-bottom: 0; }
+
+td { vertical-align: middle; }
+
+tbody:empty::after {
+    content: "Nothing here yet. Add your first entry above.";
+    display: block;
+    padding: 22px 12px;
+    color: var(--muted);
+    font-style: italic;
+}
+
+td button { padding: 6px 12px; font-size: 13px; border-radius: 6px; margin: 2px; }
+
+td:last-child button:only-child {
+    background: linear-gradient(135deg, #f87171, #dc2626);
+}
+
+td:last-child button:first-child:not(:only-child) {
+    background: linear-gradient(135deg, #22c55e, #15803d);
+}
+
+td:last-child button:last-child:not(:only-child) {
+    background: linear-gradient(135deg, #f87171, #dc2626);
+}
+
+table { box-shadow: var(--shadow-sm); }
+
+th:first-child { border-top-left-radius: 11px; }
+
+th:last-child  { border-top-right-radius: 11px; }
+
+tbody tr td:first-child {
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+tbody tr:hover td:first-child { border-left-color: var(--primary); }
+
+#appointmentTable td:nth-child(5) {
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+th, td { padding: 14px 16px; }
+
+td:last-child, th:last-child { white-space: nowrap; text-align: right; }
+
+th:first-child, td:first-child { width: 72px; }
+
+#appointmentTable td:first-child,
+#doctorTable td:first-child,
+#recordTable td:first-child { width: auto; }
+
+#recordTable td:nth-child(3) { max-width: 360px; word-break: break-word; }
+
+/* ---------- PATIENT PHOTO ---------- */
+
+.patient-photo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--primary-light);
+    border: 2px solid #99e0d6;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.patient-photo:hover {
+    transform: scale(1.35);
+}
+
+div.patient-photo {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #99e0d6, #5eead4);
+}
+
+div.patient-photo::before {
+    content: "\263A";
+    color: white;
+    font-size: 22px;
+}
+
+.patient-photo {
+    box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #99e0d6;
+}
+
+/* ---------- LOGIN PAGE ---------- */
+
+header h2::before,
+#loginPage h2::before {
+    content: "\271A";
+    display: inline-block;
+    background: white;
+    color: var(--danger);
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    font-size: 18px;
+    margin-right: 10px;
+    box-shadow: 0 2px 6px #00000025;
+    animation: heartbeat 2.8s ease-in-out infinite;
+}
+
+#loginPage {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 32px;
+    background: white;
+    border-radius: 16px;
+    border-top: 5px solid var(--primary);
+    box-shadow: 0 12px 40px #0f766e2e;
+    animation: fadeUp 0.7s ease both;
+}
+
+#loginPage h2 {
+    color: var(--primary-deep);
+    text-align: center;
+}
+
+#loginPage p {
+    color: var(--muted);
+    text-align: center;
+}
+
+.message {
+    color: var(--danger);
+    font-size: 14px;
+    text-align: center;
+}
+
+body:has(#loginPage:not([style*="none"])) {
+    background:
+        radial-gradient(circle at 15% 10%, #99f6e4 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, #bae6fd 0%, transparent 42%),
+        #f0fdfa;
+    background-attachment: fixed;
+}
+
+#loginPage { margin: 90px auto; padding: 38px 34px; border-radius: 20px; }
+
+#loginPage h2 { font-size: 24px; margin-bottom: 4px; }
+
+#loginPage > p:first-of-type { margin-top: 0; margin-bottom: 22px; }
+
+#loginPage button { padding: 13px; font-size: 15px; margin: 6px 0 0; }
+
+#loginPage {
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border-top: 0;
+}
+
+#loginPage::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #0d9488, #0ea5e9, #14b8a6);
+}
+
+#loginPage h2::before {
+    width: 40px; height: 40px;
+    line-height: 40px;
+    font-size: 22px;
+    border-radius: 12px;
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-100%); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideRight {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%      { transform: scale(1.14); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.1); }
+    70%      { transform: scale(1); }
+}
+
+@keyframes floatBlob {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(40px, -30px) scale(1.15); }
+}
+
+/* ---------- RESPONSIVE (tablet and mobile) ---------- */
+
+@media(max-width:700px) {
+    .container { flex-direction: column; }
+    nav { width: 100%; border-right: none; }
+    nav button { width: 48%; }
+    main { padding: 12px; }
+    table { font-size: 12px; }
+}
+
+@media (max-width: 700px) {
+    header { padding: 12px 16px; }
+    nav { position: static; height: auto; padding: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    nav button { width: calc(50% - 3px); margin: 0; padding: 10px; font-size: 13px; }
+    nav button::before { width: 26px; height: 26px; }
+    main h2 { font-size: 22px; }
+    .card { padding: 16px; }
+}
+
+@media (max-width: 900px) {
+    nav { width: 190px; }
+    main { padding: 18px; }
+}
+
+@media (max-width: 700px) {
+    .card:has(> input, > select, > textarea) { grid-template-columns: 1fr; }
+    .card > button { width: 100%; }
+    #patientSearch { max-width: none; }
+    th, td { padding: 10px; }
+    td:last-child, th:last-child { text-align: left; }
+}
+
+/* ---------- ACCESSIBILITY: reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before, body::after { animation: none !important; }
+    button::after { display: none; }
+}
+
+/* ---------- PRINT ---------- */
+
+@media print {
+    header, nav, .card:has(input) { display: none !important; }
+    body { background: white; }
+}
+
+@media print {
+    body::before, body::after { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+    <h2>MediCare Clinic</h2>
+    <p>Clinic Management System</p>
+
+    <label>Username</label>
+    <input type="text" id="username" placeholder="Enter username">
+
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Enter password">
+
+    <button onclick="login()" style="width:100%">
+        Login
+    </button>
+
+    <p id="loginMessage" class="message"></p>
+</div>
+
+<!-- MAIN SYSTEM -->
+<div id="system" style="display:none">
+
+<header>
+    <h2>MediCare Clinic</h2>
+    <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+<nav>
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('patients')">Patients</button>
+    <button onclick="showSection('appointments')">Appointments</button>
+    <button onclick="showSection('doctors')">Doctors</button>
+    <button onclick="showSection('records')">Medical Records</button>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section active">
+    <h2>Dashboard</h2>
+
+    <div class="stats">
+        <div class="stat">
+            <p>Total Patients</p>
+            <h2 id="patientCount">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Appointments</p>
+            <h2 id="appointmentCount">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Doctors</p>
+            <h2 id="doctorCount">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Medical Records</p>
+            <h2 id="recordCount">0</h2>
+        </div>
+    </div>
+</section>
+
+<!-- PATIENTS -->
+<section id="patients" class="section">
+    <h2>Patient Management</h2>
+
+    <div class="card">
+        <h3>Add Patient</h3>
+
+        <input id="patientName" placeholder="Full Name">
+        <input id="patientAge" type="number" placeholder="Age">
+
+        <select id="patientGender">
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <input id="patientPhone" placeholder="Phone Number">
+        <textarea id="patientAddress" placeholder="Address"></textarea>
+
+        <label>Patient Photo (optional)</label>
+        <input id="patientPhoto" type="file" accept="image/*">
+
+        <button onclick="addPatient()">Save Patient</button>
+    </div>
+
+    <div class="card">
+        <h3>Patient List</h3>
+        <input id="patientSearch" placeholder="Search patient..."
+               oninput="renderPatients()">
+
+        <div style="overflow-x:auto">
+        <table>
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Patient ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="patientTable"></tbody>
+        </table>
+        </div>
+    </div>
+</section>
+
+<!-- APPOINTMENTS -->
+<section id="appointments" class="section">
+    <h2>Appointment Management</h2>
+
+    <div class="card">
+        <h3>New Appointment</h3>
+
+        <select id="appointmentPatient"></select>
+        <input type="date" id="appointmentDate">
+        <input type="time" id="appointmentTime">
+        <input id="appointmentReason" placeholder="Reason for visit">
+
+        <button onclick="addAppointment()">Add Appointment</button>
+    </div>
+
+    <div class="card">
+        <h3>Appointment List</h3>
+        <div style="overflow-x:auto">
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="appointmentTable"></tbody>
+        </table>
+        </div>
+    </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors" class="section">
+    <h2>Doctor Management</h2>
+
+    <div class="card">
+        <h3>Add Doctor</h3>
+        <input id="doctorName" placeholder="Doctor Name">
+        <input id="doctorSpecialty" placeholder="Specialization">
+        <button onclick="addDoctor()">Save Doctor</button>
+    </div>
+
+    <div class="card">
+        <h3>Doctor List</h3>
+        <div style="overflow-x:auto">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="doctorTable"></tbody>
+        </table>
+        </div>
+    </div>
+</section>
+
+<!-- MEDICAL RECORDS -->
+<section id="records" class="section">
+    <h2>Medical Records</h2>
+
+    <div class="card">
+        <h3>Add Medical Record</h3>
+        <select id="recordPatient"></select>
+        <input type="date" id="recordDate">
+        <textarea id="recordDetails"
+                  placeholder="Record details"></textarea>
+
+        <button onclick="addRecord()">Save Record</button>
+    </div>
+
+    <div class="card">
+        <h3>Medical Record List</h3>
+        <div style="overflow-x:auto">
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Details</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="recordTable"></tbody>
+        </table>
+        </div>
+    </div>
+</section>
+
+</main>
+</div>
+</div>
+
+<script>
+
+// LOGIN
+const USERNAME = "admin";
+const PASSWORD = "Clinic@123";
+
+function login() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if (user === USERNAME && pass === PASSWORD) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("system").style.display = "block";
+        renderAll();
+        setAppointmentDate();
+    } else {
+        document.getElementById("loginMessage").textContent =
+            "Incorrect username or password!";
+    }
+}
+
+function logout() {
+    document.getElementById("system").style.display = "none";
+    document.getElementById("loginPage").style.display = "block";
+    document.getElementById("password").value = "";
+}
+
+// DATA STORAGE
+let patients = JSON.parse(localStorage.getItem("patients")) || [];
+let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+let doctors = JSON.parse(localStorage.getItem("doctors")) || [];
+let records = JSON.parse(localStorage.getItem("records")) || [];
+
+function saveData() {
+    localStorage.setItem("patients", JSON.stringify(patients));
+    localStorage.setItem("appointments", JSON.stringify(appointments));
+    localStorage.setItem("doctors", JSON.stringify(doctors));
+    localStorage.setItem("records", JSON.stringify(records));
+}
+
+function showSection(id) {
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    renderAll();
+}
+
+// PATIENTS
+// Shrinks the chosen image so it fits in browser storage
+function resizeImage(file, maxSize = 300) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image"));
+        reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Invalid image"));
+            img.onload = () => {
+                const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL("image/jpeg", 0.8));
+            };
+            img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+async function addPatient() {
+    const name = document.getElementById("patientName").value.trim();
+    const age = document.getElementById("patientAge").value;
+    const gender = document.getElementById("patientGender").value;
+    const phone = document.getElementById("patientPhone").value.trim();
+    const address = document.getElementById("patientAddress").value.trim();
+
+    if (!name || !age || !gender || !phone) {
+        alert("Please complete all required patient fields.");
+        return;
+    }
+
+    let photo = "";
+    const photoFile = document.getElementById("patientPhoto").files[0];
+    if (photoFile) {
+        try {
+            photo = await resizeImage(photoFile);
+        } catch (e) {
+            alert("Please choose a valid image file.");
+            return;
+        }
+    }
+
+    const nextID = patients.reduce((max, p) => {
+        const number = Number(p.id.split("-")[1]);
+        return Math.max(max, number);
+    }, 0) + 1;
+
+    patients.push({
+        id: "MC-" + String(nextID).padStart(4, "0"),
+        name, age, gender, phone, address, photo
+    });
+
+    saveData();
+    clearFields(["patientName", "patientAge", "patientGender",
+                 "patientPhone", "patientAddress", "patientPhoto"]);
+    renderAll();
+}
+
+function renderPatients() {
+    const search = document.getElementById("patientSearch").value.toLowerCase();
+
+    document.getElementById("patientTable").innerHTML =
+        patients.filter(p =>
+            p.name.toLowerCase().includes(search) ||
+            p.id.toLowerCase().includes(search)
+        ).map(p => `
+        <tr>
+            <td>${p.photo
+                ? `<img class="patient-photo" src="${escapeHTML(p.photo)}" alt="">`
+                : `<div class="patient-photo"></div>`}</td>
+            <td>${escapeHTML(p.id)}</td>
+            <td>${escapeHTML(p.name)}</td>
+            <td>${escapeHTML(p.age)}</td>
+            <td>${escapeHTML(p.gender)}</td>
+            <td>${escapeHTML(p.phone)}</td>
+            <td><button onclick="deletePatient('${p.id}')">Delete</button></td>
+        </tr>
+    `).join("");
+
+    const options = patients.map(p =>
+        `<option value="${p.id}">${escapeHTML(p.id)} - ${escapeHTML(p.name)}</option>`
+    ).join("");
+
+    document.getElementById("appointmentPatient").innerHTML =
+        '<option value="">Select Patient</option>' + options;
+
+    document.getElementById("recordPatient").innerHTML =
+        '<option value="">Select Patient</option>' + options;
+}
+
+function deletePatient(id) {
+    if (!confirm("Delete this patient and their related records?")) return;
+
+    patients = patients.filter(p => p.id !== id);
+    appointments = appointments.filter(a => a.patientId !== id);
+    records = records.filter(r => r.patientId !== id);
+
+    saveData();
+    renderAll();
+}
+
+// APPOINTMENTS
+
+// Today's date in local time (YYYY-MM-DD)
+function getToday() {
+    const d = new Date();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${d.getFullYear()}-${month}-${day}`;
+}
+
+// Default the appointment date to today and block past dates
+function setAppointmentDate() {
+    const dateInput = document.getElementById("appointmentDate");
+    dateInput.min = getToday();
+    dateInput.value = getToday();
+}
+
+function addAppointment() {
+    const patientId = document.getElementById("appointmentPatient").value;
+    const date = document.getElementById("appointmentDate").value;
+    const time = document.getElementById("appointmentTime").value;
+    const reason = document.getElementById("appointmentReason").value.trim();
+
+    if (!patientId || !date || !time || !reason) {
+        alert("Please complete all appointment fields.");
+        return;
+    }
+
+    if (date < getToday()) {
+        alert("You cannot book an appointment on a past date.");
+        return;
+    }
+
+    appointments.push({
+        id: Date.now(),
+        patientId, date, time, reason,
+        status: "Pending"
+    });
+
+    saveData();
+    clearFields(["appointmentTime", "appointmentReason"]);
+    setAppointmentDate();
+    renderAll();
+}
+
+function renderAppointments() {
+    document.getElementById("appointmentTable").innerHTML =
+        appointments.map(a => {
+            const patient = patients.find(p => p.id === a.patientId);
+            return `
+            <tr>
+                <td>${escapeHTML(patient ? patient.name : "Unknown")}</td>
+                <td>${escapeHTML(a.date)}</td>
+                <td>${escapeHTML(a.time)}</td>
+                <td>${escapeHTML(a.reason)}</td>
+                <td>${escapeHTML(a.status)}</td>
+                <td>
+                    <button onclick="updateAppointment(${a.id}, 'Confirmed')">
+                        Confirm
+                    </button>
+                    <button onclick="updateAppointment(${a.id}, 'Cancelled')">
+                        Cancel
+                    </button>
+                </td>
+            </tr>`;
+        }).join("");
+}
+
+function updateAppointment(id, status) {
+    appointments = appointments.map(a =>
+        a.id === id ? {...a, status} : a
+    );
+    saveData();
+    renderAll();
+}
+
+// DOCTORS
+function addDoctor() {
+    const name = document.getElementById("doctorName").value.trim();
+    const specialty = document.getElementById("doctorSpecialty").value.trim();
+
+    if (!name || !specialty) {
+        alert("Please enter doctor name and specialization.");
+        return;
+    }
+
+    doctors.push({id: Date.now(), name, specialty});
+    saveData();
+    clearFields(["doctorName", "doctorSpecialty"]);
+    renderAll();
+}
+
+function renderDoctors() {
+    document.getElementById("doctorTable").innerHTML =
+        doctors.map(d => `
+        <tr>
+            <td>${escapeHTML(d.name)}</td>
+            <td>${escapeHTML(d.specialty)}</td>
+            <td><button onclick="deleteDoctor(${d.id})">Delete</button></td>
+        </tr>
+    `).join("");
+}
+
+function deleteDoctor(id) {
+    if (!confirm("Delete this doctor?")) return;
+    doctors = doctors.filter(d => d.id !== id);
+    saveData();
+    renderAll();
+}
+
+// MEDICAL RECORDS
+function addRecord() {
+    const patientId = document.getElementById("recordPatient").value;
+    const date = document.getElementById("recordDate").value;
+    const details = document.getElementById("recordDetails").value.trim();
+
+    if (!patientId || !date || !details) {
+        alert("Please complete all medical record fields.");
+        return;
+    }
+
+    records.push({id: Date.now(), patientId, date, details});
+    saveData();
+    clearFields(["recordDate", "recordDetails"]);
+    renderAll();
+}
+
+function renderRecords() {
+    document.getElementById("recordTable").innerHTML =
+        records.map(r => {
+            const patient = patients.find(p => p.id === r.patientId);
+            return `
+            <tr>
+                <td>${escapeHTML(patient ? patient.name : "Unknown")}</td>
+                <td>${escapeHTML(r.date)}</td>
+                <td>${escapeHTML(r.details)}</td>
+                <td><button onclick="deleteRecord(${r.id})">Delete</button></td>
+            </tr>`;
+        }).join("");
+}
+
+function deleteRecord(id) {
+    if (!confirm("Delete this medical record?")) return;
+    records = records.filter(r => r.id !== id);
+    saveData();
+    renderAll();
+}
+
+// DASHBOARD AND GENERAL FUNCTIONS
+function renderAll() {
+    renderPatients();
+    renderAppointments();
+    renderDoctors();
+    renderRecords();
+
+    document.getElementById("patientCount").textContent = patients.length;
+    document.getElementById("appointmentCount").textContent = appointments.length;
+    document.getElementById("doctorCount").textContent = doctors.length;
+    document.getElementById("recordCount").textContent = records.length;
+}
+
+function clearFields(ids) {
+    ids.forEach(id => document.getElementById(id).value = "");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+</script>
+
+</body>
+</html>
